@@ -1,0 +1,180 @@
+Connexion à l'EVP :  
+sv01-evpvmm01.cegeplimoilou.lan:8100
+
+Exercice:
+🔹 2.1 — Script F1Script1
+1️⃣ Création du répertoire et du fichier
+mkdir ~/SCRIPTS
+cd ~/SCRIPTS
+nano F1Script1
+
+2️⃣ Contenu COMPLET du script F1Script1
+#!/bin/bash
+# Script 1
+
+# Effacer l'écran
+clear
+
+# Afficher Bonjour
+echo -e "Bonjour!"
+
+# Pause
+read -p "[Enter] pour continuer ? " rep
+
+# Ligne de séparation
+echo -e "\n\n===============================\n\n"
+
+# Créer le fichier liste.txt avec le contenu de ls
+ls > liste.txt
+
+# Afficher le contenu de liste.txt
+cat liste.txt
+
+# Afficher le contenu du répertoire courant
+ls
+
+# Pause
+read -p "[Enter] pour continuer ? " rep
+
+# Ligne de séparation
+echo -e "\n\n===============================\n\n"
+
+# Créer le dossier NewDossier
+mkdir NewDossier
+
+# Copier liste.txt vers NewDossier sous un nouveau nom et supprimer l’original
+cp liste.txt NewDossier/commandeLs.txt
+rm liste.txt
+
+# Afficher le contenu du fichier commandeLs.txt
+cat NewDossier/commandeLs.txt
+
+# Pause
+read -p "[Enter] pour continuer ? " rep
+
+# Ligne de séparation
+echo -e "\n\n===============================\n\n"
+
+# Effacer l'écran et dire Au revoir
+clear
+echo "Au revoir!"
+
+3️⃣ Rendre exécutable et tester
+chmod +x F1Script1
+./F1Script1
+
+✅ Résultat attendu
+
+Affichage de Bonjour
+
+Création de liste.txt
+
+Création de NewDossier
+
+Copie en commandeLs.txt
+
+Suppression de liste.txt
+
+Message Au revoir!
+
+🔹 2.2 — Script F1Script2
+nano F1Script2
+
+Contenu du script
+#!/bin/bash
+
+# 1. Créer le répertoire F1 dans SCRIPTS
+mkdir -p ~/SCRIPTS/F1
+
+# 2. Créer le fichier fichierTest1
+touch ~/SCRIPTS/F1/fichierTest1
+
+# 3. Afficher le contenu détaillé
+ls -l ~/SCRIPTS/F1
+
+# 4. Modifier les permissions (octal)
+# Propriétaire: --x (1)
+# Groupe: r-x (5)
+# Autres: --- (0)
+chmod 150 ~/SCRIPTS/F1/fichierTest1
+
+# 5. Afficher le contenu détaillé
+ls -l ~/SCRIPTS/F1
+
+# 6. Trouver les fichiers .c depuis /
+find / -name "*.c" 2>/dev/null
+
+# 7. Trouver dans /etc les fichiers commençant par X ou x
+find /etc -name "[Xx]*"
+
+# 8. Trouver dans /lib les fichiers sans chiffres
+find /lib -type f ! -name "*[0-9]*"
+
+# 9. Trouver dans /usr les fichiers >1Mo et permissions 755
+find /usr -type f -size +1M -perm 755
+
+# 10. Compter les fichiers appartenant à root avec droits 666
+find / -user root -perm 666 2>/dev/null | wc -l
+
+# 11. Créer plusieurs fichiers en une seule commande
+touch ~/SCRIPTS/F1/annee4 annee7 annee19 annee20 annee31 annee51 annee_saucisse banane
+
+# 12. Trouver les fichiers annee ou Annee depuis le home
+find ~ -iname "annee*"
+
+Rendre exécutable
+chmod +x F1Script2
+./F1Script2
+
+🔹 2.3 — Script F1Script3 (⚠️ ROOT)
+sudo nano F1Script3
+
+Contenu du script
+#!/bin/bash
+
+# 1. Ajouter les usagers
+useradd etu1
+useradd etu2
+useradd prof1
+useradd prof2
+
+tail -n 5 /etc/passwd
+
+# 2. Ajouter les groupes
+groupadd Etudiant
+groupadd Prof
+
+tail -n 3 /etc/group
+
+# 3. Ajouter les utilisateurs aux groupes secondaires
+usermod -aG Etudiant etu1
+usermod -aG Etudiant etu2
+usermod -aG Prof prof1
+usermod -aG Prof prof2
+
+groups etu1
+groups etu2
+groups prof1
+groups prof2
+
+# 4. Modifier le groupe primaire de prof2
+usermod -g Etudiant prof2
+groups prof2
+
+# 5. Supprimer les utilisateurs
+userdel etu1
+userdel etu2
+userdel prof1
+userdel prof2
+
+cat /etc/passwd
+
+# 6. Supprimer les groupes
+groupdel Etudiant
+groupdel Prof
+
+cat /etc/group
+
+Exécution
+chmod +x F1Script3
+sudo ./F1Script3
